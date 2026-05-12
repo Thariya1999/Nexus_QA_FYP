@@ -1,0 +1,121 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap');
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  /* ── Light Theme Colours ── */
+  --bg: #f4f6fb;
+  --surface: #ffffff;
+  --surface2: #eef1f8;
+  --border: #d0d9ee;
+
+  --accent: #0066cc;
+  --accent2: #6c3fd6;
+  --accent3: #e05a1e;
+
+  --text: #1a2340;
+  --muted: #6b7a99;
+  --success: #16a34a;
+  --danger: #dc2626;
+  --warning: #d97706;
+
+  --fh: 'Syne', sans-serif;
+  --fm: 'Space Mono', monospace;
+
+  /* Glow colours for buttons */
+  --accent-glow: rgba(0, 102, 204, 0.25);
+  --accent2-glow: rgba(108, 63, 214, 0.25);
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--fh);
+  min-height: 100vh;
+}
+
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--surface2); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #b0b8d0; }
+
+/* ── Shared Button Styles ── */
+.btn {
+  cursor: pointer;
+  border: none;
+  font-family: var(--fh);
+  font-weight: 700;
+  border-radius: 8px;
+  transition: all 0.18s;
+}
+.btn:active { transform: scale(0.97); }
+
+.btn-ghost {
+  background: transparent;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  padding: 7px 16px;
+  font-size: 0.83rem;
+}
+.btn-ghost:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.btn-primary {
+  background: linear-gradient(135deg, var(--accent), #004fa3);
+  color: #fff;
+  padding: 8px 20px;
+  font-size: 0.85rem;
+}
+.btn-primary:hover {
+  box-shadow: 0 0 18px var(--accent-glow);
+  transform: translateY(-1px);
+}
+
+.btn-danger {
+  background: rgba(220, 38, 38, 0.1);
+  color: var(--danger);
+  border: 1px solid rgba(220, 38, 38, 0.3);
+  padding: 7px 14px;
+  font-size: 0.8rem;
+}
+.btn-danger:hover { background: rgba(220, 38, 38, 0.2); }
+
+/* ── Spinner ── */
+.spin {
+  width: 28px;
+  height: 28px;
+  border: 2px solid var(--border);
+  border-top-color: var(--accent);
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── Toast ── */
+.toast {
+  position: fixed;
+  bottom: 1.75rem;
+  right: 1.75rem;
+  background: var(--surface);
+  border-left: 3px solid var(--success);
+  color: var(--text);
+  padding: 0.8rem 1.1rem;
+  border-radius: 9px;
+  font-family: var(--fm);
+  font-size: 0.75rem;
+  z-index: 300;
+  animation: tIn 0.28s ease;
+  max-width: 300px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.12);
+}
+.toast.err { border-left-color: var(--danger); }
+@keyframes tIn {
+  from { opacity: 0; transform: translateX(24px); }
+  to   { opacity: 1; transform: translateX(0); }
+}

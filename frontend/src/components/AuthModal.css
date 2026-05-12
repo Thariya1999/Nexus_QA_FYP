@@ -1,0 +1,108 @@
+.modal-ov {
+  position: fixed;
+  inset: 0;
+  background: rgba(26, 35, 64, 0.5);
+  backdrop-filter: blur(6px);
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.modal {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 1.75rem;
+  width: 100%;
+  max-width: 400px;
+  animation: mIn 0.22s ease;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.18);
+}
+
+@keyframes mIn {
+  from { opacity: 0; transform: translateY(18px) scale(0.97); }
+  to   { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.modal h2 {
+  font-size: 1.3rem;
+  font-weight: 800;
+  margin-bottom: 4px;
+  color: var(--text);
+}
+
+.modal p {
+  font-family: var(--fm);
+  font-size: 0.72rem;
+  color: var(--muted);
+  margin-bottom: 1.25rem;
+}
+
+.mtabs {
+  display: flex;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  overflow: hidden;
+  margin-bottom: 1.25rem;
+  background: var(--surface2);
+}
+
+.mtab {
+  flex: 1;
+  padding: 8px;
+  text-align: center;
+  cursor: pointer;
+  font-family: var(--fh);
+  font-size: 0.82rem;
+  font-weight: 700;
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  transition: all 0.14s;
+}
+.mtab.on {
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.08);
+}
+
+.fg {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  margin-bottom: 0.9rem;
+}
+.fg label { font-family: var(--fm); font-size: 0.68rem; color: var(--muted); }
+.fg input {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--text);
+  font-family: var(--fm);
+  font-size: 0.88rem;
+  padding: 9px 12px;
+  border-radius: 9px;
+  width: 100%;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.fg input:focus { border-color: var(--accent); }
+
+.form-err {
+  font-family: var(--fm);
+  font-size: 0.7rem;
+  color: var(--danger);
+  background: rgba(220,38,38,0.06);
+  border: 1px solid rgba(220,38,38,0.2);
+  border-radius: 7px;
+  padding: 6px 10px;
+  margin-bottom: 0.75rem;
+}
+
+.mfooter {
+  display: flex;
+  gap: 0.65rem;
+  margin-top: 4px;
+}
+.mfooter .btn { flex: 1; padding: 9px; }
