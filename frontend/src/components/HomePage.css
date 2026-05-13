@@ -1,0 +1,214 @@
+.home {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+  padding: 3rem 2rem;
+  min-height: calc(100vh - 60px);
+}
+
+/* Subtle grid pattern on light bg */
+.home::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0,102,204,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,102,204,0.05) 1px, transparent 1px);
+  background-size: 60px 60px;
+  pointer-events: none;
+}
+
+.home::after {
+  content: '';
+  position: absolute;
+  width: 700px;
+  height: 700px;
+  border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(0,102,204,0.07) 0%, transparent 70%);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.home-hero {
+  text-align: center;
+  position: relative;
+  z-index: 1;
+  max-width: 700px;
+}
+
+.home-hero h1 {
+  font-size: clamp(2.5rem, 6vw, 4.5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -2px;
+  margin-bottom: 1rem;
+  background: linear-gradient(135deg, #1a2340 30%, var(--accent) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.home-hero h1 em {
+  font-style: normal;
+  -webkit-text-fill-color: var(--accent);
+}
+
+.home-hero p {
+  color: var(--muted);
+  font-family: var(--fm);
+  font-size: 0.78rem;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 2.5rem;
+}
+
+/* ── Path Cards ── */
+.path-cards {
+  display: flex;
+  gap: 1.25rem;
+  width: 100%;
+  max-width: 680px;
+  margin-bottom: 2rem;
+}
+
+.path-card {
+  flex: 1;
+  background: var(--surface);
+  border: 1.5px solid var(--border);
+  border-radius: 16px;
+  padding: 1.75rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.85rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: center;
+  position: relative;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+}
+
+.path-card:hover {
+  border-color: var(--accent);
+  background: rgba(0,102,204,0.02);
+  box-shadow: 0 6px 28px rgba(0,102,204,0.12);
+  transform: translateY(-2px);
+}
+
+.path-card.json-card:hover {
+  border-color: var(--accent2);
+  background: rgba(108,63,214,0.03);
+  box-shadow: 0 6px 28px rgba(108,63,214,0.12);
+}
+
+.path-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+}
+
+.code-icon {
+  background: rgba(0,102,204,0.1);
+  border: 1px solid rgba(0,102,204,0.2);
+}
+
+.json-icon {
+  background: rgba(108,63,214,0.1);
+  border: 1px solid rgba(108,63,214,0.2);
+}
+
+.path-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.path-desc {
+  font-family: var(--fm);
+  font-size: 0.68rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+.path-badge {
+  font-family: var(--fm);
+  font-size: 0.62rem;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+
+.badge-rec {
+  background: rgba(0,102,204,0.1);
+  border: 1px solid rgba(0,102,204,0.3);
+  color: var(--accent);
+}
+
+.badge-priv {
+  background: rgba(108,63,214,0.1);
+  border: 1px solid rgba(108,63,214,0.3);
+  color: var(--accent2);
+}
+
+.path-btn {
+  width: 100%;
+  padding: 10px;
+  border: none;
+  border-radius: 9px;
+  font-family: var(--fh);
+  font-weight: 800;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.18s;
+}
+
+.code-btn {
+  background: linear-gradient(135deg, var(--accent), #004fa3);
+  color: #fff;
+}
+.code-btn:hover { box-shadow: 0 0 20px var(--accent-glow); }
+
+.json-btn {
+  background: linear-gradient(135deg, var(--accent2), #4e2ea8);
+  color: #fff;
+}
+.json-btn:hover { box-shadow: 0 0 20px var(--accent2-glow); }
+
+/* ── Feature pills ── */
+.feats {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.feat {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 0.6rem 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.73rem;
+  color: var(--muted);
+  font-family: var(--fm);
+  box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+}
+
+.fdot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+  box-shadow: 0 0 5px var(--accent-glow);
+}

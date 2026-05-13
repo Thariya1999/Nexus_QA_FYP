@@ -1,0 +1,368 @@
+/* ─── Overlay ─────────────────────────────── */
+.sh-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(26, 35, 64, 0.55);
+  backdrop-filter: blur(4px);
+  z-index: 9000;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  padding: 1rem;
+  animation: shFadeIn 0.2s ease;
+}
+
+@keyframes shFadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+/* ─── Panel ─────────────────────────────────── */
+.sh-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  width: 480px;
+  max-width: 95vw;
+  max-height: calc(100vh - 2rem);
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 24px 64px rgba(0,0,0,0.22), 0 4px 16px rgba(0,0,0,0.1);
+  animation: shSlideIn 0.25s cubic-bezier(0.34,1.56,0.64,1);
+  overflow: hidden;
+}
+
+@keyframes shSlideIn {
+  from { opacity: 0; transform: translateX(32px) scale(0.97); }
+  to   { opacity: 1; transform: translateX(0) scale(1); }
+}
+
+/* ─── Header ─────────────────────────────────── */
+.sh-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.1rem 1.25rem 0.85rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.sh-title-row {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.sh-icon {
+  font-size: 1.2rem;
+}
+
+.sh-title {
+  font-family: var(--fh);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.4px;
+}
+
+.sh-count {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  font-family: var(--fm);
+  padding: 0.2rem 0.55rem;
+  border-radius: 99px;
+  letter-spacing: 0.3px;
+}
+
+.sh-close {
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  border-radius: 6px;
+  transition: background 0.15s, color 0.15s;
+}
+.sh-close:hover {
+  background: var(--surface2);
+  color: var(--text);
+}
+
+/* ─── Toolbar ─────────────────────────────────── */
+.sh-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 1.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.sh-search-wrap {
+  flex: 1;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.sh-search-icon {
+  position: absolute;
+  left: 0.6rem;
+  color: var(--muted);
+  font-size: 1.1rem;
+  pointer-events: none;
+}
+
+.sh-search {
+  width: 100%;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 0.45rem 2rem 0.45rem 1.9rem;
+  font-family: var(--fh);
+  font-size: 0.82rem;
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.15s;
+}
+.sh-search:focus {
+  border-color: var(--accent);
+}
+
+.sh-clear-search {
+  position: absolute;
+  right: 0.5rem;
+  background: none;
+  border: none;
+  color: var(--muted);
+  font-size: 0.75rem;
+  cursor: pointer;
+  padding: 0.2rem;
+}
+
+.sh-filters {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.sh-ftab {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-family: var(--fh);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 0.35rem 0.75rem;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.sh-ftab:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.sh-ftab.active {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+}
+
+/* ─── List ─────────────────────────────────── */
+.sh-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0.6rem 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.sh-list::-webkit-scrollbar { width: 4px; }
+.sh-list::-webkit-scrollbar-track { background: transparent; }
+.sh-list::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+
+/* ─── Empty State ─────────────────────────────── */
+.sh-empty {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 3rem 2rem;
+  color: var(--muted);
+  text-align: center;
+}
+
+.sh-empty-icon {
+  font-size: 2.5rem;
+  opacity: 0.6;
+}
+
+.sh-empty p {
+  font-size: 0.85rem;
+  line-height: 1.6;
+  max-width: 240px;
+}
+
+/* ─── History Item ─────────────────────────────── */
+.sh-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 0.85rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.sh-item:hover {
+  border-color: var(--accent);
+  background: var(--surface2);
+  transform: translateX(2px);
+}
+
+.sh-item-left {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-width: 0;
+  flex: 1;
+}
+
+.sh-type-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  font-family: var(--fm);
+  padding: 0.25rem 0.55rem;
+  border-radius: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.sh-type-badge.json {
+  background: rgba(108,63,214,0.12);
+  color: var(--accent2);
+  border: 1px solid rgba(108,63,214,0.25);
+}
+.sh-type-badge.code {
+  background: rgba(0,102,204,0.1);
+  color: var(--accent);
+  border: 1px solid rgba(0,102,204,0.2);
+}
+
+.sh-item-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+}
+
+.sh-item-name {
+  font-size: 0.87rem;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sh-item-file {
+  font-size: 0.72rem;
+  color: var(--muted);
+  font-family: var(--fm);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sh-item-time {
+  font-size: 0.7rem;
+  color: var(--muted);
+  font-family: var(--fm);
+}
+
+.sh-item-right {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.sh-tqi {
+  font-family: var(--fm);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 0.2rem 0.5rem;
+  border-radius: 6px;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+}
+
+.sh-issues {
+  font-family: var(--fm);
+  font-size: 0.7rem;
+  color: var(--muted);
+  padding: 0.2rem 0.5rem;
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.sh-lang {
+  font-family: var(--fm);
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: var(--muted);
+  padding: 0.18rem 0.45rem;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+}
+
+.sh-delete {
+  background: none;
+  border: none;
+  font-size: 0.85rem;
+  cursor: pointer;
+  padding: 0.25rem;
+  border-radius: 5px;
+  opacity: 0.4;
+  transition: opacity 0.15s, background 0.15s;
+}
+.sh-delete:hover {
+  opacity: 1;
+  background: rgba(220,38,38,0.1);
+}
+
+/* ─── Footer ─────────────────────────────────── */
+.sh-footer {
+  padding: 0.75rem 1.25rem;
+  border-top: 1px solid var(--border);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.sh-clear-btn {
+  background: none;
+  border: 1px solid var(--border);
+  color: var(--muted);
+  font-family: var(--fh);
+  font-size: 0.77rem;
+  font-weight: 600;
+  padding: 0.4rem 0.9rem;
+  border-radius: 7px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.sh-clear-btn:hover {
+  border-color: var(--danger);
+  color: var(--danger);
+}
+.sh-clear-btn.confirm {
+  border-color: var(--danger);
+  color: var(--danger);
+  background: rgba(220,38,38,0.08);
+}
